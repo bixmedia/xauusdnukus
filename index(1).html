@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="kaa">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <title>XAUUSD PRO — Gold Market Dashboard</title>
+  <style>
+    :root{--bg:#080d18;--panel:#111a2b;--panel2:#0d1524;--line:#26334a;--text:#eef3fb;--muted:#91a0b8;--green:#18c784;--red:#ff647c;--gold:#e7b85b;--blue:#68a9ff}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at top,#15233a 0,#080d18 55%);color:var(--text);font:15px/1.5 Arial,sans-serif}
+    .wrap{max-width:1440px;margin:auto;padding:18px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+    .brand{font-size:25px;font-weight:800;letter-spacing:1px}.brand span{color:var(--gold)}.sub{color:var(--muted);font-size:12px}
+    .status{border:1px solid #1d7957;color:#64e6b1;background:#0c2a23;padding:7px 11px;border-radius:30px;font-size:11px;font-weight:700;letter-spacing:.6px}
+    .ticker,.card,.panel{background:linear-gradient(145deg,#121d30,#0e1727);border:1px solid var(--line);border-radius:15px;overflow:hidden}
+    .ticker{padding:10px 14px;margin-bottom:16px;min-height:48px}
+    .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+    .card{padding:15px}.cardhead{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.5px}
+    .tag{font-size:10px;border-radius:20px;padding:4px 7px;background:#26334a;color:#c6d3e7}
+    .price{font-size:clamp(23px,3vw,34px);font-weight:800;margin:13px 0 2px;letter-spacing:-.5px}
+    .price.live{color:var(--green)}.price.pending{color:var(--gold);font-size:21px}
+    .small{font-size:11px;color:var(--muted)}.quote-row{display:flex;gap:12px;margin-top:12px}
+    .quote{flex:1;background:#0a1220;border-radius:9px;padding:8px}.quote b{display:block;font-size:14px;margin-top:2px}
+    .layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(320px,1fr);gap:14px;align-items:start}
+    .panel{padding:14px}.panel-title{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px;font-size:15px}
+    .chartbox{height:520px}.calendarbox{height:520px}.tv-frame{width:100%;height:100%;border:0}
+    .manual{margin-top:14px}.manual-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    label{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}
+    input{width:100%;background:#080f1d;border:1px solid #30405a;border-radius:8px;padding:11px;color:var(--text);font-size:15px;outline:none}
+    input:focus{border-color:var(--blue)}button{background:#d7a94d;color:#101725;border:0;border-radius:8px;padding:11px 15px;font-weight:800;cursor:pointer;margin-top:10px}
+    .compare{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.compare:last-child{border:0}
+    .notice{margin-top:14px;padding:12px;border:1px solid #55452a;background:#241d12;border-radius:10px;color:#e8d4a8;font-size:12px}
+    .foot{color:var(--muted);font-size:11px;text-align:center;padding:18px 0}
+    @media(max-width:900px){.layout{grid-template-columns:1fr}.chartbox{height:440px}.calendarbox{height:500px}}
+    @media(max-width:600px){.wrap{padding:11px}.prices{grid-template-columns:1fr}.card{padding:13px}.top{align-items:flex-start}.brand{font-size:21px}.chartbox{height:390px}.calendarbox{height:520px}.manual-grid{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div><div class="brand">XAUUSD <span>PRO</span></div><div class="sub">GOLD MARKET DASHBOARD · UZBEKISTAN TIME UTC+5</div></div>
+    <div class="status">● MARKET DASHBOARD</div>
+  </header>
+
+  <div class="ticker">
+    <div class="tradingview-widget-container">
+      <div class="tradingview-widget-container__widget"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+      {"symbols":[{"proName":"OANDA:XAUUSD","title":"OANDA GOLD"},{"proName":"FX_IDC:USDJPY","title":"USD/JPY"},{"proName":"TVC:DXY","title":"US DOLLAR INDEX"}],"showSymbolLogo":true,"colorTheme":"dark","isTransparent":true,"displayMode":"adaptive","locale":"en"}
+      </script>
+    </div>
+  </div>
+
+  <section class="prices">
+    <article class="card">
+      <div class="cardhead"><span>ROBOFOREX MT5</span><span class="tag">MT5 QUOTE</span></div>
+      <div class="price pending">Connection needed</div>
+      <div class="small">Планшеттеги MT5 қосымшасынан сайтқа тікелей котировка берилмейди.</div>
+      <div class="quote-row"><div class="quote"><span class="small">BID</span><b id="mt5bid">—</b></div><div class="quote"><span class="small">ASK</span><b id="mt5ask">—</b></div></div>
+    </article>
+    <article class="card">
+      <div class="cardhead"><span>ROBOFOREX WEB</span><span class="tag">BROKER PRICE</span></div>
+      <div class="price pending">Source needed</div>
+      <div class="small">RoboForex-тың нақты XAUUSD котировка дерегин қосыў керек.</div>
+      <div class="quote-row"><div class="quote"><span class="small">BID</span><b>—</b></div><div class="quote"><span class="small">ASK</span><b>—</b></div></div>
+    </article>
+    <article class="card">
+      <div class="cardhead"><span>TRADINGVIEW · OANDA</span><span class="tag">OANDA:XAUUSD</span></div>
+      <div class="price live">Live chart below</div>
+      <div class="small">OANDA котировкасы TradingView графигинде көрсетиледи.</div>
+      <div class="quote-row"><div class="quote"><span class="small">SYMBOL</span><b>OANDA:XAUUSD</b></div><div class="quote"><span class="small">SOURCE</span><b>TradingView</b></div></div>
+    </article>
+  </section>
+
+  <main class="layout">
+    <section class="panel">
+      <h2 class="panel-title">XAUUSD — OANDA <span class="tag">TRADINGVIEW</span></h2>
+      <div class="chartbox">
+        <div class="tradingview-widget-container" style="height:100%;width:100%">
+          <div id="tradingview_chart" style="height:100%;width:100%"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+          <script type="text/javascript">
+            new TradingView.widget({
+              "autosize": true, "symbol": "OANDA:XAUUSD", "interval": "15",
+              "timezone": "Asia/Tashkent", "theme": "dark", "style": "1",
+              "locale": "en", "enable_publishing": false, "allow_symbol_change": true,
+              "container_id": "tradingview_chart", "hide_side_toolbar": false,
+              "withdateranges": true, "details": true, "hotlist": false,
+              "calendar": false
+            });
+          </script>
+        </div>
+      </div>
+      <div class="notice">Ескертиў: TradingView графиги OANDA:XAUUSD дерегин көрсетеди. Ол RoboForex MT5 бағасынан spread, liquidity ҳәм котировка жаңаланыўына байланыслы аз-маз өзгеше болыўы мүмкин.</div>
+    </section>
+
+    <aside class="panel">
+      <h2 class="panel-title">ECONOMIC CALENDAR <span class="tag">USD · ALL IMPACT</span></h2>
+      <div class="calendarbox">
+        <div class="tradingview-widget-container" style="height:100%;width:100%">
+          <div class="tradingview-widget-container__widget"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-events.js" async>
+          {"colorTheme":"dark","isTransparent":true,"width":"100%","height":"100%","locale":"en","importanceFilter":"-1,0,1","countryFilter":"us","timeZone":"Asia/Tashkent"}
+          </script>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <section class="panel manual">
+    <h2 class="panel-title">ROBOFOREX / MT5 — MANUAL QUOTE INPUT <span class="tag">OPTIONAL</span></h2>
+    <div class="small" style="margin-bottom:12px">Ҳәзирше планшеттен MT5-теги BID ҳәм ASK бағаларын қол менен киргизип, айырмасын салыстыра аласаң.</div>
+    <div class="manual-grid">
+      <div><label for="bidInput">ROBO MT5 BID</label><input id="bidInput" inputmode="decimal" placeholder="Мысалы: 2650.10"></div>
+      <div><label for="askInput">ROBO MT5 ASK</label><input id="askInput" inputmode="decimal" placeholder="Мысалы: 2650.35"></div>
+      <div><label for="roboBidInput">ROBOFOREX WEB BID</label><input id="roboBidInput" inputmode="decimal" placeholder="Мысалы: 2650.10"></div>
+      <div><label for="roboAskInput">ROBOFOREX WEB ASK</label><input id="roboAskInput" inputmode="decimal" placeholder="Мысалы: 2650.35"></div>
+    </div>
+    <button type="button" onclick="saveQuotes()">Бағаларды жаңалаў</button>
+    <div id="result" class="small" style="margin-top:10px">Киргизилген бағалар тек усы бет ашық турған ўақытта салыстырылады.</div>
+    <div class="compare"><span>MT5 spread</span><b id="mt5spread">—</b></div>
+    <div class="compare"><span>RoboForex spread</span><b id="robospread">—</b></div>
+    <div class="compare"><span>MT5 BID − OANDA chart</span><b>TradingView графигинен көз бенен салыстырың</b></div>
+  </section>
+
+  <div class="foot">XAUUSD PRO · Мағлыўматты саўда шешиминен алдын брокер терминалында тексериң.</div>
+</div>
+<script>
+function num(id){const v=document.getElementById(id).value.trim().replace(',','.');return v===''?NaN:Number(v)}
+function fmt(v){return Number.isFinite(v)?v.toFixed(2):'—'}
+function saveQuotes(){
+  const mb=num('bidInput'), ma=num('askInput'), rb=num('roboBidInput'), ra=num('roboAskInput');
+  document.getElementById('mt5bid').textContent=fmt(mb);
+  document.getElementById('mt5ask').textContent=fmt(ma);
+  document.getElementById('mt5spread').textContent=Number.isFinite(mb)&&Number.isFinite(ma)?fmt(ma-mb):'—';
+  document.getElementById('robospread').textContent=Number.isFinite(rb)&&Number.isFinite(ra)?fmt(ra-rb):'—';
+  document.getElementById('result').textContent='Жаңаланды: '+new Date().toLocaleString('en-GB',{timeZone:'Asia/Tashkent'})+' (UTC+5).';
+}
+</script>
+</body>
+</html>
